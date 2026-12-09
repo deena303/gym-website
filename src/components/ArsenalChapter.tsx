@@ -30,7 +30,7 @@ export function ArsenalChapter({ onOpenTrial }: ArsenalChapterProps) {
   return (
     <section
       id="arsenal"
-      className="bg-[#0E0E10] text-[#E8E3D8] py-20 md:py-28 border-t border-[#E8E3D8]/12"
+      className="bg-[#0E0E10] text-[#E8E3D8] py-16 md:py-28 border-t border-[#E8E3D8]/12"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -68,32 +68,34 @@ export function ArsenalChapter({ onOpenTrial }: ArsenalChapterProps) {
                   isExpanded ? 'border-[#FF2D2D]/60' : 'border-[#E8E3D8]/12 hover:border-[#E8E3D8]/30'
                 }`}
               >
-                <div className={`relative w-full ${zone.aspectClass} overflow-hidden`}>
-                  <SafeImage
-                    src={zone.image}
-                    alt={zone.title}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    fallbackTitle={zone.title}
-                  />
-                  {/* Contrast Scrim */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0E0E10] via-[#0E0E10]/55 to-[#0E0E10]/20"
-                  />
+                <div className={`md:relative w-full ${zone.aspectClass} flex flex-col md:block overflow-hidden`}>
+                  <div className="relative aspect-[16/10] w-full md:aspect-auto md:h-full overflow-hidden">
+                    <SafeImage
+                      src={zone.image}
+                      alt={zone.title}
+                      className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      fallbackTitle={zone.title}
+                    />
+                    {/* Contrast Scrim */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/85 via-[#0E0E10]/35 to-[#0E0E10]/20 md:from-[#0E0E10] md:via-[#0E0E10]/55 md:to-[#0E0E10]/20"
+                    />
 
-                  {/* Top Zone Index */}
-                  <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#E8E3D8]/80 bg-[#0E0E10]/80 px-2.5 py-1 border border-[#E8E3D8]/15 tabular-nums">
-                      Zone {zone.index}
-                    </span>
-                    <span className="text-xs font-medium text-[#E8E3D8]/80 bg-[#0E0E10]/80 px-2.5 py-1 border border-[#E8E3D8]/15">
-                      {zone.subtitle}
-                    </span>
+                    {/* Top Zone Index */}
+                    <div className="absolute top-3.5 left-3.5 right-3.5 sm:top-5 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] sm:text-xs text-[#E8E3D8]/90 bg-[#0E0E10]/85 px-2.5 py-1 border border-[#E8E3D8]/15 tabular-nums">
+                        Zone {zone.index}
+                      </span>
+                      <span className="text-[11px] sm:text-xs font-medium text-[#E8E3D8]/85 bg-[#0E0E10]/85 px-2.5 py-1 border border-[#E8E3D8]/15">
+                        {zone.subtitle}
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Bottom Content & Hover-Reveal Specs */}
-                  <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7">
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#E8E3D8] mb-2">
+                  {/* Bottom Content & Hover-Reveal Specs (below image on mobile, overlay on md+) */}
+                  <div className="p-5 sm:p-6 md:p-7 md:absolute md:bottom-0 md:inset-x-0">
+                    <h3 className="font-display text-xl sm:text-3xl font-bold uppercase tracking-tight text-[#E8E3D8] mb-2">
                       {zone.title}
                     </h3>
                     <p className="text-sm text-[#E8E3D8]/80 max-w-2xl leading-relaxed mb-4">
@@ -102,7 +104,7 @@ export function ArsenalChapter({ onOpenTrial }: ArsenalChapterProps) {
 
                     <div
                       className={`grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[#E8E3D8]/15 transition-opacity duration-200 ${
-                        isExpanded ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'
+                        isExpanded ? 'opacity-100' : 'opacity-90 md:opacity-80 group-hover:opacity-100'
                       }`}
                     >
                       {zone.specs.map((spec) => (
@@ -197,10 +199,10 @@ export function ArsenalChapter({ onOpenTrial }: ArsenalChapterProps) {
                   <button
                     type="button"
                     onClick={() => onOpenTrial(selectedProgram.title)}
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#E8E3D8] text-[#0E0E10] font-bold text-xs uppercase tracking-[0.08em] hover:bg-[#FF2D2D] transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 bg-[#E8E3D8] text-[#0E0E10] font-bold text-xs uppercase tracking-[0.08em] hover:bg-[#FF2D2D] transition-colors duration-150 sm:whitespace-nowrap text-center cursor-pointer"
                   >
                     <span>Book Free {selectedProgram.title} Trial</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </button>
                 </div>
               </div>

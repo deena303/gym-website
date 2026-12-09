@@ -293,27 +293,35 @@ const CurvedInput = ({
     };
   }, []);
 
+  const isCompact = w > 0 && w < 440;
+  const activeFontSize = isCompact ? Math.min(fontSize, 13) : fontSize;
+  const activeBend = isCompact ? Math.max(-12, Math.min(bend, 12)) : bend;
+  const activeHeight = isCompact ? Math.max(54, Math.min(height, 58)) : height;
+
   const pad = Math.ceil(borderWidth / 2) + 6;
   const geom = useMemo(
-    () => (w > 2 ? buildGeometry(w, bend, height, pad) : null),
-    [w, bend, height, pad]
+    () => (w > 2 ? buildGeometry(w, activeBend, activeHeight, pad) : null),
+    [w, activeBend, activeHeight, pad]
   );
 
   const layout = useMemo(() => {
     if (!geom) return null;
-    const T = height;
+    const T = activeHeight;
     const btnInset = Math.max(5, borderWidth + 4);
-    const chipH = Math.min(34, Math.max(16, T * 0.34));
+    const chipH = Math.min(isCompact ? 26 : 34, Math.max(16, T * 0.34));
     const chipW = chipH * 1.25;
-    const iconU = 22 + chipW / 2;
-    const textStartU = showIcon ? 22 + chipW + 13 : 24;
-    const btnW = showButton ? Math.max(btnTextW + fontSize * 2.7, T * 1.35) : 0;
+    const iconStart = isCompact ? 14 : 22;
+    const iconU = iconStart + chipW / 2;
+    const textStartU = showIcon ? iconStart + chipW + (isCompact ? 9 : 13) : 24;
+    const btnW = showButton
+      ? Math.max(btnTextW + activeFontSize * (isCompact ? 1.75 : 2.7), T * 1.25)
+      : 0;
     const btnU1 = geom.W - btnInset;
     const btnU0 = btnU1 - btnW;
-    const textEndU = Math.max(textStartU + 20, showButton ? btnU0 - 14 : geom.W - 24);
+    const textEndU = Math.max(textStartU + 20, showButton ? btnU0 - (isCompact ? 10 : 14) : geom.W - 24);
     const winLen = (textEndU - textStartU) / geom.uPerLen;
     return { btnInset, chipH, chipW, iconU, textStartU, textEndU, btnU0, btnU1, winLen };
-  }, [geom, height, borderWidth, btnTextW, fontSize, showIcon, showButton]);
+  }, [geom, activeHeight, borderWidth, btnTextW, activeFontSize, showIcon, showButton, isCompact]);
 
   // Measure rendered text to keep the caret on the curve and scroll long
   // values along the arc, exactly like a native input would.
@@ -418,8 +426,8 @@ const CurvedInput = ({
 
   let content = null;
   if (geom && layout) {
-    const T = height;
-    const vBase = fontSize * 0.34;
+    const T = activeHeight;
+    const vBase = activeFontSize * 0.34;
     const scrollU = scrollLen * geom.uPerLen;
     const bandPath = bentRectPath(geom, 0, geom.W, -T / 2, T / 2, cornerRadius);
     const layoutPath = bentLinePath(geom, layout.textStartU - scrollU, geom.W, vBase);
@@ -442,7 +450,7 @@ const CurvedInput = ({
 
     const [caretX, caretY] = geom.point(caretU, 0);
     const caretAngle = geom.angleAt(caretU);
-    const caretH = Math.min(T * 0.58, fontSize * 1.45);
+    const caretH = Math.min(T * 0.58, activeFontSize * 1.45);
 
     const btnH = T - layout.btnInset * 2;
     const buttonPath = showButton
@@ -465,7 +473,9 @@ const CurvedInput = ({
         height={round2(geom.svgH)}
         viewBox={`0 0 ${geom.W} ${round2(geom.svgH)}`}
         style={svgStyle}
-        onPointerDown={(e) => e.preventDefault()}
+        onPointerDown={(e) => {
+          if (e.pointerType === 'mouse') e.preventDefault();
+        }}
         onClick={handleSurfaceClick}
       >
         <defs>
@@ -527,7 +537,7 @@ const CurvedInput = ({
         <g clipPath={`url(#${clipId})`}>
           <text
             ref={textRef}
-            style={{ fontSize: `${fontSize}px`, fontWeight: 500 }}
+            style={{ fontSize: `${activeFontSize}px`, fontWeight: 500 }}
             fill={fgColor}
             xmlSpace="preserve"
             aria-hidden="true"
@@ -536,7 +546,7 @@ const CurvedInput = ({
           </text>
           {!display && placeholder && (
             <text
-              style={{ fontSize: `${fontSize}px`, fontWeight: 500 }}
+              style={{ fontSize: `${activeFontSize}px`, fontWeight: 500 }}
               fill={phColor}
               xmlSpace="preserve"
               aria-hidden="true"
@@ -591,7 +601,7 @@ const CurvedInput = ({
             <text
               fill={btnFgColor}
               textAnchor="middle"
-              style={{ fontSize: `${fontSize}px`, fontWeight: 600, pointerEvents: 'none' }}
+              style={{ fontSize: `${activeFontSize}px`, fontWeight: 600, pointerEvents: 'none' }}
             >
               <textPath href={`#${buttonPathId}`} startOffset="50%">
                 {buttonText}
@@ -602,7 +612,7 @@ const CurvedInput = ({
 
         <text
           ref={btnMeasureRef}
-          style={{ fontSize: `${fontSize}px`, fontWeight: 600 }}
+          style={{ fontSize: `${activeFontSize}px`, fontWeight: 600 }}
           x="-9999"
           y="-9999"
           visibility="hidden"

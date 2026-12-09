@@ -22,7 +22,7 @@ export function HeroChapter({ onOpenTrial }: HeroChapterProps) {
     <section
       id="awakening"
       ref={containerRef}
-      className="relative min-h-[100svh] flex items-end bg-[#0E0E10] text-[#E8E3D8] overflow-hidden pt-24 pb-16 md:pb-24"
+      className="relative min-h-[100svh] flex items-end bg-[#0E0E10] text-[#E8E3D8] overflow-hidden pt-20 pb-20 sm:pt-24 sm:pb-24"
     >
       {/* Kinetic Parallax Studio Visual */}
       <motion.div
@@ -85,7 +85,7 @@ export function HeroChapter({ onOpenTrial }: HeroChapterProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-4xl sm:text-6xl lg:text-[5.25rem] font-bold uppercase tracking-[-0.02em] leading-[0.95] text-[#E8E3D8] text-balance mb-6"
+            className="font-display text-[2.2rem] sm:text-6xl lg:text-[5.25rem] font-bold uppercase tracking-[-0.02em] leading-[0.95] text-[#E8E3D8] text-balance mb-5 sm:mb-6"
           >
             Forge Your Standard.{' '}
             <span className="text-[#FF2D2D] block sm:inline">Own Your Strength.</span>
@@ -107,12 +107,12 @@ export function HeroChapter({ onOpenTrial }: HeroChapterProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center gap-4"
+            className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
           >
             <button
               type="button"
               onClick={() => onOpenTrial()}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#FF2D2D] text-[#0E0E10] font-bold text-sm uppercase tracking-[0.08em] hover:bg-[#ff4747] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8E3D8]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-4 bg-[#FF2D2D] text-[#0E0E10] font-bold text-sm uppercase tracking-[0.08em] hover:bg-[#ff4747] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8E3D8]"
             >
               <span>Claim Your Free Session</span>
               <ArrowDownRight className="w-4 h-4" />
@@ -120,14 +120,14 @@ export function HeroChapter({ onOpenTrial }: HeroChapterProps) {
 
             <a
               href="#arsenal"
-              className="inline-flex items-center justify-center px-7 py-4 border border-[#E8E3D8]/45 text-[#E8E3D8] font-semibold text-sm uppercase tracking-[0.08em] hover:border-[#E8E3D8] hover:bg-[#E8E3D8]/10 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D2D]"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-7 py-4 border border-[#E8E3D8]/45 text-[#E8E3D8] font-semibold text-sm uppercase tracking-[0.08em] hover:border-[#E8E3D8] hover:bg-[#E8E3D8]/10 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D2D]"
             >
               Explore The Floor
             </a>
           </motion.div>
 
           {/* Clean Bottom Hairline Studio Bar */}
-          <div className="mt-12 pt-6 border-t border-[#E8E3D8]/15 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl text-xs">
+          <div className="mt-10 sm:mt-12 pt-5 sm:pt-6 border-t border-[#E8E3D8]/15 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 max-w-2xl text-xs">
             <div>
               <span className="block text-[#E8E3D8]/55 mb-1">Location</span>
               <span className="font-medium text-[#E8E3D8]">1st Floor, RV Mall · Pudupattinam</span>

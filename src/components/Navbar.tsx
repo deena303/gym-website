@@ -35,26 +35,26 @@ export function Navbar({ onOpenTrial }: NavbarProps) {
           : 'bg-gradient-to-b from-[#0E0E10]/85 to-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-[72px] flex items-center justify-between gap-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
         {/* Zone 1: Single-line Wordmark with minimal geometric emblem */}
         <a
           href="#awakening"
-          className="inline-flex items-center gap-2.5 text-[#E8E3D8] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D2D]"
+          className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 text-[#E8E3D8] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D2D]"
         >
           <svg
-            width="24"
-            height="24"
+            width="22"
+            height="22"
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"
-            className="shrink-0"
+            className="shrink-0 sm:w-6 sm:h-6"
           >
             <path
               d="M4 5H20L12 13H19L8 21L10.5 14H4L11.5 7H4V5Z"
               fill="#FF2D2D"
             />
           </svg>
-          <span className="font-display text-lg md:text-xl font-bold uppercase tracking-[0.06em]">
+          <span className="font-display text-base sm:text-lg md:text-xl font-bold uppercase tracking-[0.05em] sm:tracking-[0.06em]">
             ZEUS FITNESS STUDIO
           </span>
         </a>
@@ -107,32 +107,32 @@ export function Navbar({ onOpenTrial }: NavbarProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0E0E10] border-t border-[#E8E3D8]/12 px-4 py-5">
-          <nav className="flex flex-col gap-3">
+        <div className="lg:hidden bg-[#0E0E10] border-t border-[#E8E3D8]/12 px-4 py-5 max-h-[calc(100svh-3.5rem)] overflow-y-auto">
+          <nav className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-base font-medium text-[#E8E3D8] border-b border-[#E8E3D8]/10 hover:text-[#FF2D2D] transition-colors"
+                className="py-2.5 text-base font-medium text-[#E8E3D8] border-b border-[#E8E3D8]/10 hover:text-[#FF2D2D] transition-colors"
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-3 flex items-center gap-3">
+            <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenTrial();
                 }}
-                className="flex-1 py-3 bg-[#FF2D2D] text-[#0E0E10] font-semibold text-xs uppercase tracking-[0.08em] text-center cursor-pointer"
+                className="flex-1 py-3 px-4 bg-[#FF2D2D] text-[#0E0E10] font-semibold text-xs uppercase tracking-[0.08em] text-center cursor-pointer"
               >
                 Book Free Trial
               </button>
               <a
                 href={STUDIO_INFO.phoneHref}
-                className="px-4 py-3 border border-[#E8E3D8]/25 text-[#E8E3D8] text-xs font-mono tabular-nums inline-flex items-center gap-2"
+                className="px-4 py-3 border border-[#E8E3D8]/25 text-[#E8E3D8] text-xs font-mono tabular-nums inline-flex items-center justify-center gap-2"
               >
                 <Phone className="w-3.5 h-3.5 text-[#FF2D2D]" />
                 {STUDIO_INFO.phoneDisplay}

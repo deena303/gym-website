@@ -124,7 +124,7 @@ export function TrialModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E0E10]/85 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0E0E10]/85 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -136,7 +136,7 @@ export function TrialModal({
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-[#1A1A1E] border border-[#E8E3D8]/20 p-6 sm:p-8 text-[#E8E3D8] relative max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-lg bg-[#1A1A1E] border border-[#E8E3D8]/20 p-5 sm:p-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E8E3D8] relative max-h-[90svh] overflow-y-auto"
           >
             <button
               type="button"
@@ -229,7 +229,7 @@ export function TrialModal({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D]"
+                    className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D]"
                   />
                 </div>
 
@@ -247,7 +247,7 @@ export function TrialModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm font-mono tabular-nums text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D]"
+                    className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm font-mono tabular-nums text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D]"
                   />
                 </div>
 
@@ -263,7 +263,7 @@ export function TrialModal({
                       id="modal-goal"
                       value={goal}
                       onChange={(e) => setGoal(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D]"
+                      className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D]"
                     >
                       <option value="Muscle Gain">Muscle Gain</option>
                       <option value="Muscle Hypertrophy">Muscle Hypertrophy</option>
@@ -286,7 +286,7 @@ export function TrialModal({
                       id="modal-time"
                       value={workoutTime}
                       onChange={(e) => setWorkoutTime(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D]"
+                      className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D]"
                     >
                       <option value="Morning">Morning</option>
                       <option value="Evening">Evening</option>
@@ -308,7 +308,7 @@ export function TrialModal({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Questions about plans, timings, or personal coaching..."
-                    className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] resize-none"
+                    className="w-full px-3.5 py-2.5 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] resize-none"
                   />
                 </div>
 

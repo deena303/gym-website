@@ -211,7 +211,7 @@ export function DestinationChapter() {
   return (
     <footer
       id="visit"
-      className="bg-[#0E0E10] text-[#E8E3D8] pt-20 md:pt-28 pb-24 md:pb-14 border-t border-[#E8E3D8]/12"
+      className="bg-[#0E0E10] text-[#E8E3D8] pt-16 md:pt-28 pb-24 md:pb-14 border-t border-[#E8E3D8]/12"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Chapter Header + Quick CurvedInput WhatsApp Bar */}
@@ -392,7 +392,7 @@ export function DestinationChapter() {
               </div>
 
               {/* Architectural Dark Map Canvas */}
-              <div className="relative h-60 bg-[#0E0E10] overflow-hidden">
+              <div className="relative h-52 sm:h-60 bg-[#0E0E10] overflow-hidden">
                 <svg
                   viewBox="0 0 400 220"
                   className="w-full h-full"
@@ -479,7 +479,7 @@ export function DestinationChapter() {
                       type="button"
                       onClick={() => setSelectedLandmarkId(landmark.id)}
                       style={{ left: `${landmark.x}%`, top: `${landmark.y}%` }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 text-[11px] font-medium transition-transform duration-150 cursor-pointer border whitespace-nowrap ${
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium transition-transform duration-150 cursor-pointer border whitespace-nowrap ${
                         landmark.primary
                           ? 'bg-[#FF2D2D] text-[#0E0E10] border-[#FF2D2D] font-bold'
                           : isSelected
@@ -515,7 +515,7 @@ export function DestinationChapter() {
           </div>
 
           {/* Right: Quick Trial & WhatsApp Contact Form */}
-          <div className="lg:col-span-6 bg-[#1A1A1E] border border-[#E8E3D8]/12 p-6 sm:p-9">
+          <div className="lg:col-span-6 bg-[#1A1A1E] border border-[#E8E3D8]/12 p-5 sm:p-9">
             {submittedData ? (
               <div className="py-6 space-y-6" role="status" aria-live="polite">
                 <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FF2D2D]">
@@ -567,11 +567,11 @@ export function DestinationChapter() {
                     href={submittedData.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#FF2D2D] text-[#0E0E10] font-bold text-xs uppercase tracking-[0.08em] hover:bg-[#ff4747] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-4 bg-[#FF2D2D] text-[#0E0E10] font-bold text-xs uppercase tracking-[0.08em] hover:bg-[#ff4747] transition-colors sm:whitespace-nowrap text-center"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 shrink-0" />
                     <span>Send on WhatsApp ({STUDIO_INFO.whatsappDisplay})</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </a>
 
                   <button
@@ -622,7 +622,7 @@ export function DestinationChapter() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g., Karthik Subramanian"
-                    className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] transition-colors"
+                    className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] transition-colors"
                   />
                 </div>
 
@@ -640,7 +640,7 @@ export function DestinationChapter() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g., 98765 43210"
-                    className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm font-mono tabular-nums text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] transition-colors"
+                    className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm font-mono tabular-nums text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] transition-colors"
                   />
                 </div>
 
@@ -656,7 +656,7 @@ export function DestinationChapter() {
                       id="trial-goal"
                       value={goal}
                       onChange={(e) => setGoal(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D] transition-colors"
+                      className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D] transition-colors"
                     >
                       <option value="Weight Loss">Weight Loss</option>
                       <option value="Muscle Gain">Muscle Gain</option>
@@ -676,7 +676,7 @@ export function DestinationChapter() {
                       id="trial-time"
                       value={workoutTime}
                       onChange={(e) => setWorkoutTime(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D] transition-colors"
+                      className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] focus:outline-none focus:border-[#FF2D2D] transition-colors"
                     >
                       <option value="Morning">Morning (6:00 AM – 11:00 AM)</option>
                       <option value="Evening">Evening (4:00 PM – 10:00 PM)</option>
@@ -698,7 +698,7 @@ export function DestinationChapter() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Ask about membership fees, personal coaching, or your preferred start date..."
-                    className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-[#0E0E10] border border-[#E8E3D8]/20 text-base sm:text-sm text-[#E8E3D8] placeholder:text-[#E8E3D8]/35 focus:outline-none focus:border-[#FF2D2D] transition-colors resize-none"
                   />
                 </div>
 

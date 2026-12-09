@@ -23,7 +23,7 @@ export function MembershipChapter({ onSelectPlan }: MembershipChapterProps) {
   return (
     <section
       id="membership"
-      className="bg-[#E8E3D8] text-[#0E0E10] py-20 md:py-28 border-t border-[#0E0E10]/10"
+      className="bg-[#E8E3D8] text-[#0E0E10] py-16 md:py-28 border-t border-[#0E0E10]/10"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -56,7 +56,7 @@ export function MembershipChapter({ onSelectPlan }: MembershipChapterProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className={`flex flex-col justify-between p-7 sm:p-8 transition-colors duration-150 ${
+                className={`flex flex-col justify-between p-5 sm:p-8 transition-colors duration-150 ${
                   isPopular
                     ? 'bg-[#0E0E10] text-[#E8E3D8] border-2 border-[#FF2D2D]'
                     : 'bg-[#E8E3D8] text-[#0E0E10] border border-[#0E0E10]/20'

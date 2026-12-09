@@ -12,11 +12,28 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     font-family: var(--font-sans);
     background-color: #0E0E10;
     color: #E8E3D8;
     scroll-behavior: smooth;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 3.75rem;
+  }
+
+  @media (min-width: 768px) {
+    section[id],
+    footer[id] {
+      scroll-margin-top: 4.75rem;
+    }
   }
 
   h1, h2, h3, .font-display {

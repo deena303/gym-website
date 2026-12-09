@@ -64,7 +64,7 @@ export const TRAINING_ZONES: TrainingZone[] = [
       'Reinforced power racks & deadlift platforms',
     ],
     spanClass: 'lg:col-span-7',
-    aspectClass: 'aspect-[4/3] lg:aspect-[16/11]',
+    aspectClass: 'md:aspect-[4/3] lg:aspect-[16/11]',
   },
   {
     id: 'hypertrophy-zone',
@@ -80,7 +80,7 @@ export const TRAINING_ZONES: TrainingZone[] = [
       'Precision-angled leg press & hack squat stations',
     ],
     spanClass: 'lg:col-span-5',
-    aspectClass: 'aspect-[4/3] lg:aspect-[4/3.65]',
+    aspectClass: 'md:aspect-[4/3] lg:aspect-[4/3.65]',
   },
   {
     id: 'conditioning-zone',
@@ -96,7 +96,7 @@ export const TRAINING_ZONES: TrainingZone[] = [
       'Commercial treadmills, stair climbers & air bikes',
     ],
     spanClass: 'lg:col-span-12',
-    aspectClass: 'aspect-[16/9] lg:aspect-[21/9]',
+    aspectClass: 'md:aspect-[16/9] lg:aspect-[21/9]',
   },
 ];
 

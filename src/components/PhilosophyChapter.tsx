@@ -24,7 +24,7 @@ export function PhilosophyChapter() {
   return (
     <section
       id="philosophy"
-      className="bg-[#E8E3D8] text-[#0E0E10] py-20 md:py-28 border-t border-[#0E0E10]/10"
+      className="bg-[#E8E3D8] text-[#0E0E10] py-16 md:py-28 border-t border-[#0E0E10]/10"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Split Layout */}
@@ -62,24 +62,30 @@ export function PhilosophyChapter() {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#0E0E10]/15 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+            <div className="mt-8 pt-6 border-t border-[#0E0E10]/15 grid grid-cols-3 gap-4 sm:flex sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-3 text-sm">
               <div>
-                <span className="block font-display text-2xl font-bold text-[#0E0E10] tabular-nums">
+                <span className="block font-display text-xl sm:text-2xl font-bold text-[#0E0E10] tabular-nums">
                   100%
                 </span>
-                <span className="text-xs text-[#0E0E10]/65">Imported Strength Line</span>
+                <span className="text-[11px] sm:text-xs text-[#0E0E10]/65 leading-snug block">
+                  Imported Strength Line
+                </span>
               </div>
               <div>
-                <span className="block font-display text-2xl font-bold text-[#0E0E10] tabular-nums">
+                <span className="block font-display text-xl sm:text-2xl font-bold text-[#0E0E10] tabular-nums">
                   4.9 / 5.0
                 </span>
-                <span className="text-xs text-[#0E0E10]/65">Google Member Rating</span>
+                <span className="text-[11px] sm:text-xs text-[#0E0E10]/65 leading-snug block">
+                  Google Member Rating
+                </span>
               </div>
               <div>
-                <span className="block font-display text-2xl font-bold text-[#0E0E10] tabular-nums">
+                <span className="block font-display text-xl sm:text-2xl font-bold text-[#0E0E10] tabular-nums">
                   10:00 PM
                 </span>
-                <span className="text-xs text-[#0E0E10]/65">Open Daily Closing</span>
+                <span className="text-[11px] sm:text-xs text-[#0E0E10]/65 leading-snug block">
+                  Open Daily Closing
+                </span>
               </div>
             </div>
           </motion.div>
@@ -92,7 +98,7 @@ export function PhilosophyChapter() {
             transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <div className="relative h-full min-h-[320px] sm:min-h-[420px] overflow-hidden bg-[#0E0E10]">
+            <div className="relative h-full min-h-[260px] sm:min-h-[420px] overflow-hidden bg-[#0E0E10]">
               <SafeImage
                 src={IMAGES.philosophy}
                 alt="Spacious concrete and steel strength studio floor at Zeus Fitness Studio"

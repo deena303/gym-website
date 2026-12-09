@@ -32,7 +32,7 @@ export function ProofChapter() {
   return (
     <section
       id="proof"
-      className="bg-[#0E0E10] text-[#E8E3D8] py-20 md:py-28 border-t border-[#E8E3D8]/12"
+      className="bg-[#0E0E10] text-[#E8E3D8] py-16 md:py-28 border-t border-[#E8E3D8]/12"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header & Quantitative Rating Block */}
@@ -70,7 +70,7 @@ export function ProofChapter() {
               href={STUDIO_INFO.reviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 border border-[#E8E3D8]/25 text-[#E8E3D8] text-xs font-semibold uppercase tracking-[0.08em] hover:border-[#FF2D2D] hover:text-[#FF2D2D] transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#E8E3D8]/25 text-[#E8E3D8] text-xs font-semibold uppercase tracking-[0.08em] hover:border-[#FF2D2D] hover:text-[#FF2D2D] transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               <span>Read & Leave a Google Review</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -82,7 +82,7 @@ export function ProofChapter() {
         <div
           role="tablist"
           aria-label="Filter member reviews by studio highlight"
-          className="flex flex-wrap items-center gap-2 pb-8 mb-8 border-b border-[#E8E3D8]/12"
+          className="flex flex-wrap items-center gap-2 pb-6 mb-6 sm:pb-8 sm:mb-8 border-b border-[#E8E3D8]/12"
         >
           {REVIEW_HIGHLIGHTS.map((highlight) => {
             const isActive = activeFilter === highlight;
@@ -114,7 +114,7 @@ export function ProofChapter() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-[#1A1A1E] border border-[#E8E3D8]/12 p-7 sm:p-8 flex flex-col justify-between gap-8"
+              className="bg-[#1A1A1E] border border-[#E8E3D8]/12 p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-8"
             >
               <div>
                 <div className="flex items-center justify-between gap-4 mb-5">

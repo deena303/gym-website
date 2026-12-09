@@ -34,7 +34,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grain-overlay min-h-screen bg-[#0E0E10] text-[#E8E3D8]">
+      <div className="grain-overlay min-h-screen overflow-x-clip bg-[#0E0E10] text-[#E8E3D8]">
         <Navbar onOpenTrial={handleOpenTrial} />
         <ChapterProgress />
 
