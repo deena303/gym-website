@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { STUDIO_INFO, buildWhatsAppUrl } from '../data/studioData';
+import CurvedInput from './CurvedInput';
 
 const LANDMARKS = [
   {
@@ -62,8 +63,69 @@ export function DestinationChapter() {
   const [formError, setFormError] = useState('');
   const [submittedData, setSubmittedData] = useState<SubmittedConfirmation | null>(null);
 
+  // Quick CurvedInput WhatsApp Bar State
+  const [quickMessage, setQuickMessage] = useState('');
+  const [quickSending, setQuickSending] = useState(false);
+  const [quickError, setQuickError] = useState('');
+  const [quickResult, setQuickResult] = useState<{
+    message: string;
+    deliveryMode: 'cloud_api' | 'whatsapp_handoff';
+    whatsappUrl: string;
+  } | null>(null);
+
   const selectedLandmark =
     LANDMARKS.find((l) => l.id === selectedLandmarkId) || LANDMARKS[0];
+
+  const handleQuickWhatsAppSubmit = async (rawValue: string) => {
+    const cleaned = rawValue.trim();
+    if (cleaned.length < 2) {
+      setQuickError('Enter a message or 10-digit phone number to send to WhatsApp.');
+      return;
+    }
+
+    setQuickError('');
+    setQuickSending(true);
+
+    try {
+      const response = await fetch('/api/quick-whatsapp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: cleaned }),
+      });
+
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        deliveryMode?: 'cloud_api' | 'whatsapp_handoff';
+        whatsappUrl?: string;
+      };
+
+      if (!response.ok || !payload.ok) {
+        setQuickError(payload.error || 'Could not send right now. Please try again.');
+        setQuickSending(false);
+        return;
+      }
+
+      const fallbackUrl = buildWhatsAppUrl(
+        `*Quick WhatsApp Message — Zeus Fitness Studio*\nMessage: ${cleaned}`
+      );
+      const safeUrl =
+        payload.whatsappUrl && payload.whatsappUrl.startsWith('https://wa.me/')
+          ? payload.whatsappUrl
+          : fallbackUrl;
+
+      setQuickResult({
+        message: cleaned,
+        deliveryMode: payload.deliveryMode === 'cloud_api' ? 'cloud_api' : 'whatsapp_handoff',
+        whatsappUrl: safeUrl,
+      });
+      setQuickMessage('');
+    } catch {
+      setQuickError('Network error reaching the studio server. Please try again.');
+    } finally {
+      setQuickSending(false);
+    }
+  };
 
   const handleCopyPlusCode = async () => {
     try {
@@ -152,16 +214,100 @@ export function DestinationChapter() {
       className="bg-[#0E0E10] text-[#E8E3D8] pt-20 md:pt-28 pb-24 md:pb-14 border-t border-[#E8E3D8]/12"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Chapter Header */}
-        <div className="mb-12 md:mb-16">
-          <div className="flex items-center gap-2.5 text-xs font-mono text-[#E8E3D8]/70 mb-4">
-            <span className="text-[#FF2D2D] font-semibold">Chapter 06</span>
-            <span aria-hidden="true">/</span>
-            <span>The Destination</span>
+        {/* Chapter Header + Quick CurvedInput WhatsApp Bar */}
+        <div className="mb-12 md:mb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+          <div>
+            <div className="flex items-center gap-2.5 text-xs font-mono text-[#E8E3D8]/70 mb-4">
+              <span className="text-[#FF2D2D] font-semibold">Chapter 06</span>
+              <span aria-hidden="true">/</span>
+              <span>The Destination</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.02em] leading-[1.02] text-[#E8E3D8] text-balance max-w-2xl">
+              Step Onto the Floor Today.
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.02em] leading-[1.02] text-[#E8E3D8] text-balance max-w-3xl">
-            Step Onto the Floor Today.
-          </h2>
+
+          {/* React Bits CurvedInput — Instant WhatsApp Message Dispatch */}
+          <div className="w-full lg:max-w-[500px]">
+            <div className="flex items-center justify-between text-xs font-mono text-[#E8E3D8]/70 mb-2">
+              <span className="text-[#FF2D2D]">Instant WhatsApp Line</span>
+              <span className="tabular-nums">{STUDIO_INFO.whatsappDisplay}</span>
+            </div>
+
+            <CurvedInput
+              value={quickMessage}
+              onChange={(val) => {
+                setQuickMessage(val);
+                if (quickError) setQuickError('');
+              }}
+              onSubmit={handleQuickWhatsAppSubmit}
+              type="text"
+              name="quick-whatsapp-message"
+              ariaLabel="Send a quick message or phone number to Zeus Fitness Studio WhatsApp"
+              placeholder="Message or number for WhatsApp..."
+              buttonText={quickSending ? 'Sending...' : 'Send WhatsApp'}
+              theme="dark"
+              width="100%"
+              bend={22}
+              height={62}
+              cornerRadius={16}
+              borderWidth={1.5}
+              fontSize={15}
+              backgroundColor="#1A1A1E"
+              textColor="#E8E3D8"
+              placeholderColor="#8B8881"
+              borderColor="rgba(232, 227, 216, 0.22)"
+              buttonColor="#FF2D2D"
+              buttonTextColor="#0E0E10"
+              iconColor="#FF2D2D"
+              shadowSize="md"
+              shadowColor="#000000"
+              icon={
+                <g>
+                  <circle cx="0" cy="0" r="11" fill="#FF2D2D" />
+                  <path
+                    d="M-4.5 4.2L-3.6 1.5A4.6 4.6 0 1 1 0 4.6a4.5 4.5 0 0 1-2.2-.55L-4.5 4.2Z"
+                    fill="none"
+                    stroke="#0E0E10"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                </g>
+              }
+            />
+
+            {quickError && (
+              <p role="alert" className="mt-2 text-xs text-[#FF2D2D]">
+                {quickError}
+              </p>
+            )}
+
+            {quickResult && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-3 p-3.5 bg-[#1A1A1E] border border-[#FF2D2D]/60 flex flex-wrap items-center justify-between gap-3 text-xs"
+              >
+                <div className="text-[#E8E3D8]/90">
+                  <span className="font-mono text-[#FF2D2D] mr-2">
+                    {quickResult.deliveryMode === 'cloud_api'
+                      ? 'Sent to WhatsApp:'
+                      : 'Ready for WhatsApp:'}
+                  </span>
+                  <span>“{quickResult.message}”</span>
+                </div>
+                <a
+                  href={quickResult.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FF2D2D] text-[#0E0E10] font-bold uppercase tracking-wider hover:bg-[#ff4747] transition-colors whitespace-nowrap"
+                >
+                  <span>Open WhatsApp</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Two-Column Action Layout */}

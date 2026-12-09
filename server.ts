@@ -240,6 +240,73 @@ async function startServer() {
     });
   });
 
+  app.post('/api/quick-whatsapp', async (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (!checkRateLimit(clientIp)) {
+      res.status(429).json({
+        ok: false,
+        error: 'Too many requests. Please wait a moment or call +91 63820 97752 directly.',
+      });
+      return;
+    }
+
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+
+    const rawMessage = sanitizeText(body.message, 600);
+    if (rawMessage.length < 2) {
+      res.status(400).json({
+        ok: false,
+        error: 'Please enter a message or phone number before sending.',
+      });
+      return;
+    }
+
+    const digits = rawMessage.replace(/\D/g, '');
+    const extractedPhone = digits.length >= 10 && digits.length <= 15 ? digits : 'Not provided';
+
+    const ownerNumber = normalizeIndianWhatsAppNumber(
+      process.env.OWNER_WHATSAPP_NUMBER || '916382097752'
+    );
+
+    const formattedText = [
+      '*Quick WhatsApp Message — Zeus Fitness Studio*',
+      `Message: ${rawMessage}`,
+      ...(extractedPhone !== 'Not provided' ? [`Callback Number: ${extractedPhone}`] : []),
+    ].join('\n');
+
+    const deliveredViaCloudApi = await sendViaWhatsAppCloudApi(ownerNumber, formattedText);
+    const deliveryMode: 'cloud_api' | 'whatsapp_handoff' = deliveredViaCloudApi
+      ? 'cloud_api'
+      : 'whatsapp_handoff';
+
+    const record: InquiryRecord = {
+      id: crypto.randomUUID(),
+      fullName: 'Quick WhatsApp Bar',
+      phone: extractedPhone,
+      goal: 'General Fitness',
+      workoutTime: 'Evening',
+      plan: '',
+      message: rawMessage,
+      createdAt: new Date().toISOString(),
+      deliveryMode,
+    };
+
+    await saveInquiry(record);
+
+    const whatsappUrl = `https://wa.me/${ownerNumber}?text=${encodeURIComponent(formattedText)}`;
+
+    res.status(201).json({
+      ok: true,
+      inquiryId: record.id,
+      deliveryMode,
+      recipientDisplay: '+91 63820 97752',
+      whatsappUrl,
+    });
+  });
+
   if (!IS_PROD) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
