@@ -1,0 +1,6 @@
+{
+  "name": "Zeus Fitness Studio",
+  "description": "Kalpakkam's premier strength and conditioning sanctuary featuring imported biomechanics, disciplined coaching, and transformation programs in Pudupattinam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
