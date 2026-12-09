@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { TRAINING_ZONES, TRAINING_PROGRAMS } from '../data/studioData';
+import { TRAINING_ZONES, TRAINING_PROGRAMS, type TrainingProgram } from '../data/studioData';
+import { fetchTrainingPrograms } from '../lib/supabase';
 import { SafeImage } from './SafeImage';
 
 interface ArsenalChapterProps {
@@ -10,10 +11,21 @@ interface ArsenalChapterProps {
 
 export function ArsenalChapter({ onOpenTrial }: ArsenalChapterProps) {
   const [activeZoneId, setActiveZoneId] = useState<string>(TRAINING_ZONES[0].id);
+  const [programs, setPrograms] = useState<TrainingProgram[]>(TRAINING_PROGRAMS);
   const [selectedGoalId, setSelectedGoalId] = useState<string>(TRAINING_PROGRAMS[0].id);
 
+  useEffect(() => {
+    let active = true;
+    fetchTrainingPrograms().then((rows) => {
+      if (active) setPrograms(rows);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const selectedProgram =
-    TRAINING_PROGRAMS.find((p) => p.id === selectedGoalId) || TRAINING_PROGRAMS[0];
+    programs.find((p) => p.id === selectedGoalId) || programs[0];
 
   return (
     <section
@@ -135,7 +147,7 @@ export function ArsenalChapter({ onOpenTrial }: ArsenalChapterProps) {
             aria-label="Training Goals"
             className="flex flex-wrap gap-2 mb-8"
           >
-            {TRAINING_PROGRAMS.map((program) => {
+            {programs.map((program) => {
               const isSelected = program.id === selectedGoalId;
               return (
                 <button

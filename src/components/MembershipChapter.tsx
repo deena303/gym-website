@@ -1,12 +1,25 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Check, ArrowUpRight } from 'lucide-react';
-import { MEMBERSHIP_TIERS } from '../data/studioData';
+import { MEMBERSHIP_TIERS, type MembershipTier } from '../data/studioData';
+import { fetchMembershipTiers } from '../lib/supabase';
 
 interface MembershipChapterProps {
   onSelectPlan: (planName: string) => void;
 }
 
 export function MembershipChapter({ onSelectPlan }: MembershipChapterProps) {
+  const [tiers, setTiers] = useState<MembershipTier[]>(MEMBERSHIP_TIERS);
+
+  useEffect(() => {
+    let active = true;
+    fetchMembershipTiers().then((rows) => {
+      if (active) setTiers(rows);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <section
       id="membership"
@@ -34,7 +47,7 @@ export function MembershipChapter({ onSelectPlan }: MembershipChapterProps) {
 
         {/* 3-Tier Membership Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {MEMBERSHIP_TIERS.map((tier, index) => {
+          {tiers.map((tier, index) => {
             const isPopular = Boolean(tier.popular);
             return (
               <motion.article

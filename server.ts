@@ -5,6 +5,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createServer as createViteServer } from 'vite';
+import {
+  getSupabaseServerClient,
+  insertInquiryToSupabase,
+} from './lib/supabaseServer.ts';
 
 dotenv.config();
 
@@ -28,6 +32,7 @@ const INQUIRIES_FILE = path.resolve(DATA_DIR, 'inquiries.json');
 
 interface InquiryRecord {
   id: string;
+  source: 'contact_form' | 'quick_whatsapp';
   fullName: string;
   phone: string;
   goal: string;
@@ -73,11 +78,29 @@ function checkRateLimit(clientKey: string): boolean {
   return true;
 }
 
-async function saveInquiry(record: InquiryRecord): Promise<void> {
+async function saveInquiry(record: InquiryRecord): Promise<{ supabaseSaved: boolean }> {
   memoryStore.push(record);
+
+  const supabaseResult = await insertInquiryToSupabase({
+    id: record.id,
+    source: record.source,
+    full_name: record.fullName,
+    phone: record.phone,
+    goal: record.goal,
+    workout_time: record.workoutTime,
+    plan: record.plan,
+    message: record.message,
+    delivery_mode: record.deliveryMode,
+    created_at: record.createdAt,
+  });
+
+  if (!supabaseResult.ok && supabaseResult.error && supabaseResult.error !== 'Supabase is not configured') {
+    console.warn('Supabase inquiry insert failed (falling back to local store):', supabaseResult.error);
+  }
+
   try {
     if (!INQUIRIES_FILE.startsWith(DATA_DIR + path.sep)) {
-      return;
+      return { supabaseSaved: supabaseResult.ok };
     }
     await fs.mkdir(DATA_DIR, { recursive: true });
     let existing: InquiryRecord[] = [];
@@ -95,9 +118,13 @@ async function saveInquiry(record: InquiryRecord): Promise<void> {
   } catch {
     // In-memory store retains the inquiry if disk is read-only
   }
+
+  return { supabaseSaved: supabaseResult.ok };
 }
 
-function formatWhatsAppText(record: Omit<InquiryRecord, 'id' | 'createdAt' | 'deliveryMode'>): string {
+function formatWhatsAppText(
+  record: Omit<InquiryRecord, 'id' | 'source' | 'createdAt' | 'deliveryMode'>
+): string {
   const lines = [
     '*New Zeus Fitness Studio Inquiry*',
     `Name: ${record.fullName}`,
@@ -155,7 +182,11 @@ async function startServer() {
   app.use(express.json({ limit: '16kb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true, service: 'zeus-fitness-contact' });
+    res.json({
+      ok: true,
+      service: 'zeus-fitness-contact',
+      supabaseConfigured: Boolean(getSupabaseServerClient()),
+    });
   });
 
   app.post('/api/contact', async (req: Request, res: Response) => {
@@ -217,6 +248,7 @@ async function startServer() {
 
     const record: InquiryRecord = {
       id: crypto.randomUUID(),
+      source: 'contact_form',
       fullName,
       phone,
       goal,
@@ -227,7 +259,7 @@ async function startServer() {
       deliveryMode,
     };
 
-    await saveInquiry(record);
+    const { supabaseSaved } = await saveInquiry(record);
 
     const whatsappUrl = `https://wa.me/${ownerNumber}?text=${encodeURIComponent(formattedText)}`;
 
@@ -235,6 +267,7 @@ async function startServer() {
       ok: true,
       inquiryId: record.id,
       deliveryMode,
+      supabaseSaved,
       recipientDisplay: '+91 63820 97752',
       whatsappUrl,
     });
@@ -284,6 +317,7 @@ async function startServer() {
 
     const record: InquiryRecord = {
       id: crypto.randomUUID(),
+      source: 'quick_whatsapp',
       fullName: 'Quick WhatsApp Bar',
       phone: extractedPhone,
       goal: 'General Fitness',
@@ -294,7 +328,7 @@ async function startServer() {
       deliveryMode,
     };
 
-    await saveInquiry(record);
+    const { supabaseSaved } = await saveInquiry(record);
 
     const whatsappUrl = `https://wa.me/${ownerNumber}?text=${encodeURIComponent(formattedText)}`;
 
@@ -302,6 +336,7 @@ async function startServer() {
       ok: true,
       inquiryId: record.id,
       deliveryMode,
+      supabaseSaved,
       recipientDisplay: '+91 63820 97752',
       whatsappUrl,
     });

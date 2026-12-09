@@ -1,20 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Star, ExternalLink } from 'lucide-react';
 import {
   MEMBER_REVIEWS,
   REVIEW_HIGHLIGHTS,
   STUDIO_INFO,
+  type MemberReview,
   type ReviewHighlight,
 } from '../data/studioData';
+import { fetchMemberReviews } from '../lib/supabase';
 
 export function ProofChapter() {
   const [activeFilter, setActiveFilter] = useState<ReviewHighlight>('All');
+  const [reviews, setReviews] = useState<MemberReview[]>(MEMBER_REVIEWS);
+
+  useEffect(() => {
+    let active = true;
+    fetchMemberReviews().then((rows) => {
+      if (active) setReviews(rows);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredReviews =
     activeFilter === 'All'
-      ? MEMBER_REVIEWS
-      : MEMBER_REVIEWS.filter((review) => review.categories.includes(activeFilter));
+      ? reviews
+      : reviews.filter((review) => review.categories.includes(activeFilter));
 
   return (
     <section
